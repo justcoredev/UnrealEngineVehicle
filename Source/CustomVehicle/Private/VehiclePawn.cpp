@@ -4,30 +4,12 @@
 #include "Components/InputComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "GameFramework/SpringArmComponent.h"
+#include <Engine/Engine.h>
+#include "DrawDebugHelpers.h"
 
 AVehiclePawn::AVehiclePawn()
 {
     UChaosWheeledVehicleMovementComponent* Movement = CastChecked<UChaosWheeledVehicleMovementComponent>(GetVehicleMovement());
-
-    // Torque Curve
-    Movement->EngineSetup.MaxTorque = 500.0f;
-    Movement->EngineSetup.MaxRPM = 5730.0f;
-    auto TorqueCurve = Movement->EngineSetup.TorqueCurve.GetRichCurve();
-    TorqueCurve->Reset();
-    TorqueCurve->AddKey(0.0f, 400.0f);
-    TorqueCurve->AddKey(1890.0f, 500.0f);
-    TorqueCurve->AddKey(5730.0f, 400.0f);
-
-    // Steering Curve
-    auto SteeringCurve = Movement->SteeringSetup.SteeringCurve.GetRichCurve();
-    SteeringCurve->Reset();
-    SteeringCurve->AddKey(0.0f, 1.0f);
-    SteeringCurve->AddKey(40.0f, 0.7f);
-    SteeringCurve->AddKey(120.0f, 0.6f);
-
-    // Differential
-    Movement->DifferentialSetup.DifferentialType = EVehicleDifferential::AllWheelDrive;
-    Movement->DifferentialSetup.FrontRearSplit = 0.65f;
 
     // Gearbox
     Movement->TransmissionSetup.bUseAutomaticGears = true;
@@ -37,7 +19,6 @@ AVehiclePawn::AVehiclePawn()
     SpringArm = CreateDefaultSubobject<USpringArmComponent>(TEXT("SpringArm"));
     SpringArm->SetupAttachment(GetMesh());
     SpringArm->TargetArmLength = 250.0f;
-    SpringArm->bUsePawnControlRotation = true;
 
     // Create Camera
     Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("ChaseCamera"));
@@ -48,6 +29,16 @@ AVehiclePawn::AVehiclePawn()
 void AVehiclePawn::Tick(float DeltaTime)
 {
     Super::Tick(DeltaTime);
+
+    UChaosWheeledVehicleMovementComponent* Movement = CastChecked<UChaosWheeledVehicleMovementComponent>(GetVehicleMovement());
+
+    FVector TextLocation = GetActorLocation() + FVector(0, 0, 250);
+    FString TextString = FString::Printf(TEXT("Speed: %.1f km/h | Gear: %d | RPM: %.0f"),
+        Movement->GetForwardSpeed() * 0.036f,
+        Movement->GetCurrentGear(),
+        Movement->GetEngineRotationSpeed());
+
+    DrawDebugString(GetWorld(), TextLocation, TextString, nullptr, FColor::Green, 0.0f, true);
 }
 
 void AVehiclePawn::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -75,7 +66,7 @@ void AVehiclePawn::ApplySteering(float Value)
 
 void AVehiclePawn::LookUp(float Value)
 {
-    AddControllerPitchInput(Value);
+    //AddControllerPitchInput(Value);
 }
 
 void AVehiclePawn::Turn(float Value)
