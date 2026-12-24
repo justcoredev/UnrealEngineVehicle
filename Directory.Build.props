@@ -1,9 +1,0 @@
-<Project>
-  <!-- UnrealBuildTool provides per-file settings for compiled C++ sources. Headers opened independently need the Windows Editor definitions as well. -->
-  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'CustomVehicle' and '$(Configuration)' == 'Development_Editor' and '$(Platform)' == 'x64'">
-    <UnrealIntelliSenseSharedDir>$(MSBuildThisFileDirectory)Intermediate\Build\Win64\x64\CustomVehicleEditor\Development\UnrealEd\</UnrealIntelliSenseSharedDir>
-    <UnrealIntelliSenseModuleDir>$(MSBuildThisFileDirectory)Intermediate\Build\Win64\x64\UnrealEditor\Development\CustomVehicle\</UnrealIntelliSenseModuleDir>
-    <NMakeIncludeSearchPath>$(NMakeIncludeSearchPath);$(UnrealIntelliSenseSharedDir)</NMakeIncludeSearchPath>
-    <NMakeForcedIncludes Condition="Exists('$(UnrealIntelliSenseSharedDir)SharedDefinitions.UnrealEd.Project.ValApi.ValExpApi.Cpp20.h') and Exists('$(UnrealIntelliSenseModuleDir)Definitions.CustomVehicle.h')">$(NMakeForcedIncludes);$(UnrealIntelliSenseSharedDir)SharedDefinitions.UnrealEd.Project.ValApi.ValExpApi.Cpp20.h;$(UnrealIntelliSenseModuleDir)Definitions.CustomVehicle.h</NMakeForcedIncludes>
-  </PropertyGroup>
-</Project>
