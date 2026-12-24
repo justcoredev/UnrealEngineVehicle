@@ -4,10 +4,6 @@ A physically simulated four-wheeled vehicle built in **Unreal Engine 5.9** using
 
 This project explores vehicle dynamics, suspension tuning, drivetrain simulation, and real-time physics telemetry debugging.
 
----
-
-## Showcase
-
 ### Road and Obstacles Test 
 Demonstrating acceleration, steering response, collisions, and weight transfer on a relatively flat surface with physical obstacles.
 
@@ -22,17 +18,13 @@ Real-time debug telemetry (for when you feel like an F1 engineer).
 
 ![Vehicle Full Telemetry Test](Public/ue_vehicle_fulltelemetry.gif)
 
----
-
-## Features
+### Features
 * **C++ Vehicle Architecture:** Custom vehicle pawn and movement setup powered by Unreal's `ChaosWheeledVehicleMovementComponent`.
 * **Suspension & Wheel Physics:** Tuned spring rates, damping, tire slip, etc.
 * **Drivetrain & Transmission:** Configured engine torque curve, steering, and differential setup.
 * **Blueprints for High-level Logic:** Wheel animation, demo scene controller. 
 
----
-
-## Inspiration
+### Inspiration
 
 A couple of fun talks on vehicle physics that I liked:
 
