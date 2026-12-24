@@ -36,5 +36,5 @@ Real-time debug telemetry (for when you feel like an F1 engineer).
 
 A couple of fun talks on vehicle physics that I liked:
 
-* **[Wassimulator – Programming Vehicles in Games (BSC 2025)](https://youtube.com)**
-* **[Vehicle Physics and Tire Dynamics in Just Cause 4 (GDC)](https://youtube.com)**
+* **[Wassimulator – Programming Vehicles in Games (BSC 2025)](https://www.youtube.com/watch?v=MrIAw980iYg)**
+* **[Vehicle Physics and Tire Dynamics in Just Cause 4 (GDC)](https://www.youtube.com/watch?v=0jsENVOmkxc)**
