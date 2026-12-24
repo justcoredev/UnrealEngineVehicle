@@ -4,8 +4,12 @@
 #include "Components/InputComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "GameFramework/SpringArmComponent.h"
-#include <Engine/Engine.h>
 #include "DrawDebugHelpers.h"
+#include "GameFramework/PlayerController.h"
+#include "TimerManager.h"
+
+#include <Engine/Engine.h>
+
 
 AVehiclePawn::AVehiclePawn()
 {
@@ -24,6 +28,11 @@ AVehiclePawn::AVehiclePawn()
     Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("ChaseCamera"));
     Camera->SetupAttachment(SpringArm, USpringArmComponent::SocketName);
     Camera->FieldOfView = 90.0f;
+}
+
+void AVehiclePawn::BeginPlay()
+{
+    Super::BeginPlay();
 }
 
 void AVehiclePawn::Tick(float DeltaTime)
